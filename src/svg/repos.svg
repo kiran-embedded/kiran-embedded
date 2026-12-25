@@ -1,0 +1,71 @@
+<!-- Selected Work showcase cards (01-06) with accent rails and tag pills. -->
+<g transform="translate(0,856)">
+<text x="6" y="24" class="m" font-size="12.5" font-weight="700" fill="#ff5c77" letter-spacing="2.2">03 // SELECTED WORK</text>
+<text x="1184" y="24" text-anchor="end" class="m" font-size="11.5" fill="#bdbdca">github.com/kiran-embedded ↗</text>
+<g transform="translate(0,44)">
+<rect width="588" height="96" rx="16" fill="url(#glass)" stroke="url(#cardRim)" stroke-width="1.1" />
+<line x1="22" y1="1" x2="566" y2="1" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1" />
+<rect x="0" y="24" width="3" height="48" rx="1.5" fill="#ff1e42" filter="url(#glow)" />
+<text x="26" y="56" class="m" font-size="21" font-weight="800" fill="#ff2e55">01</text>
+<line x1="68" y1="22" x2="68" y2="74" stroke="#26262e" stroke-width="1" />
+<text x="86" y="42" class="s" font-size="19.5" font-weight="700" fill="#f8f8fa">AETHER-Kernel-mojito-OSS</text>
+<text x="86" y="68" class="s" font-size="15" fill="#ccccd6">Clean GPL-2.0 Linux 4.14 kernel tree.</text>
+<rect x="497.2" y="22" width="66.8" height="24" rx="6" fill="#140307" stroke="#4f0d1e" stroke-width="0.9" />
+<text x="530.6" y="38" text-anchor="middle" class="m" font-size="10.5" font-weight="700" fill="#ffb3c1">SM6150</text>
+</g>
+<g transform="translate(612,44)">
+<rect width="588" height="96" rx="16" fill="url(#glass)" stroke="url(#cardRim)" stroke-width="1.1" />
+<line x1="22" y1="1" x2="566" y2="1" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1" />
+<rect x="0" y="24" width="3" height="48" rx="1.5" fill="#ff1e42" filter="url(#glow)" />
+<text x="26" y="56" class="m" font-size="21" font-weight="800" fill="#ff2e55">02</text>
+<line x1="68" y1="22" x2="68" y2="74" stroke="#26262e" stroke-width="1" />
+<text x="86" y="42" class="s" font-size="19.5" font-weight="700" fill="#f8f8fa">AETHER-Releases</text>
+<text x="86" y="68" class="s" font-size="15" fill="#ccccd6">Single-zip stable builds &amp; checksums.</text>
+<rect x="512.8" y="22" width="51.2" height="24" rx="6" fill="#140307" stroke="#4f0d1e" stroke-width="0.9" />
+<text x="538.4" y="38" text-anchor="middle" class="m" font-size="10.5" font-weight="700" fill="#ffb3c1">v2.2</text>
+</g>
+<g transform="translate(0,156)">
+<rect width="588" height="96" rx="16" fill="url(#glass)" stroke="url(#cardRim)" stroke-width="1.1" />
+<line x1="22" y1="1" x2="566" y2="1" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1" />
+<rect x="0" y="24" width="3" height="48" rx="1.5" fill="#ff1e42" filter="url(#glow)" />
+<text x="26" y="56" class="m" font-size="21" font-weight="800" fill="#ff2e55">03</text>
+<line x1="68" y1="22" x2="68" y2="74" stroke="#26262e" stroke-width="1" />
+<text x="86" y="42" class="s" font-size="19.5" font-weight="700" fill="#f8f8fa">nap</text>
+<text x="86" y="68" class="s" font-size="15" fill="#ccccd6">Neural Adaptive Predictor CPUIdle governor.</text>
+<rect x="497.2" y="22" width="66.8" height="24" rx="6" fill="#140307" stroke="#4f0d1e" stroke-width="0.9" />
+<text x="530.6" y="38" text-anchor="middle" class="m" font-size="10.5" font-weight="700" fill="#ffb3c1">v0.7.1</text>
+</g>
+<g transform="translate(612,156)">
+<rect width="588" height="96" rx="16" fill="url(#glass)" stroke="url(#cardRim)" stroke-width="1.1" />
+<line x1="22" y1="1" x2="566" y2="1" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1" />
+<rect x="0" y="24" width="3" height="48" rx="1.5" fill="#ff1e42" filter="url(#glow)" />
+<text x="26" y="56" class="m" font-size="21" font-weight="800" fill="#ff2e55">04</text>
+<line x1="68" y1="22" x2="68" y2="74" stroke="#26262e" stroke-width="1" />
+<text x="86" y="42" class="s" font-size="19.5" font-weight="700" fill="#f8f8fa">FrameMend</text>
+<text x="86" y="68" class="s" font-size="15" fill="#ccccd6">Static Launcher3 motion tuning overlay.</text>
+<rect x="497.2" y="22" width="66.8" height="24" rx="6" fill="#140307" stroke="#4f0d1e" stroke-width="0.9" />
+<text x="530.6" y="38" text-anchor="middle" class="m" font-size="10.5" font-weight="700" fill="#ffb3c1">SDK 37</text>
+</g>
+<g transform="translate(0,268)">
+<rect width="588" height="96" rx="16" fill="url(#glass)" stroke="url(#cardRim)" stroke-width="1.1" />
+<line x1="22" y1="1" x2="566" y2="1" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1" />
+<rect x="0" y="24" width="3" height="48" rx="1.5" fill="#ff1e42" filter="url(#glow)" />
+<text x="26" y="56" class="m" font-size="21" font-weight="800" fill="#ff2e55">05</text>
+<line x1="68" y1="22" x2="68" y2="74" stroke="#26262e" stroke-width="1" />
+<text x="86" y="42" class="s" font-size="19.5" font-weight="700" fill="#f8f8fa">SnapUnlock</text>
+<text x="86" y="68" class="s" font-size="15" fill="#ccccd6">Fixes late unlock sound delay on AOSP ROMs.</text>
+<rect x="520.6" y="22" width="43.4" height="24" rx="6" fill="#140307" stroke="#4f0d1e" stroke-width="0.9" />
+<text x="542.3" y="38" text-anchor="middle" class="m" font-size="10.5" font-weight="700" fill="#ffb3c1">LSPOSED</text>
+</g>
+<g transform="translate(612,268)">
+<rect width="588" height="96" rx="16" fill="url(#glass)" stroke="url(#cardRim)" stroke-width="1.1" />
+<line x1="22" y1="1" x2="566" y2="1" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1" />
+<rect x="0" y="24" width="3" height="48" rx="1.5" fill="#ff1e42" filter="url(#glow)" />
+<text x="26" y="56" class="m" font-size="21" font-weight="800" fill="#ff2e55">06</text>
+<line x1="68" y1="22" x2="68" y2="74" stroke="#26262e" stroke-width="1" />
+<text x="86" y="42" class="s" font-size="19.5" font-weight="700" fill="#f8f8fa">esp32-smart-light-app</text>
+<text x="86" y="68" class="s" font-size="15" fill="#ccccd6">Cloud-connected ESP32 smart light app.</text>
+<rect x="520.6" y="22" width="43.4" height="24" rx="6" fill="#140307" stroke="#4f0d1e" stroke-width="0.9" />
+<text x="542.3" y="38" text-anchor="middle" class="m" font-size="10.5" font-weight="700" fill="#ffb3c1">IOT</text>
+</g>
+</g>

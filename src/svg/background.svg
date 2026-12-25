@@ -1,0 +1,36 @@
+<!-- Ambient dimmed PCB traces and open-gutter background circuits. -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
+<path d="M878,136 H712 L680,104 V24 H38" stroke="#2b0610" stroke-width="1" opacity="0.55" /><path d="M878,136 H712 L680,104 V24 H38" stroke="#d90429" stroke-width="1.2" opacity="0.14"><animate attributeName="opacity" values="0;0.15;0.15;0.62;0.15;0.15;0" keyTimes="0;0.22;0.34;0.40;0.48;0.88;1" dur="11.3s" begin="-1.2s" repeatCount="indefinite" /></path>
+<path d="M1026,136 H1184 L1206,114 V28 H1120" stroke="#2b0610" stroke-width="1" opacity="0.55" /><path d="M1026,136 H1184 L1206,114 V28 H1120" stroke="#d90429" stroke-width="1.2" opacity="0.14"><animate attributeName="opacity" values="0;0.12;0.12;0.58;0.12;0.12;0" keyTimes="0;0.30;0.44;0.50;0.58;0.90;1" dur="13.7s" begin="-4.5s" repeatCount="indefinite" /></path>
+<path d="M904,260 V388 H16 V841 H420" stroke="#2b0610" stroke-width="1" opacity="0.55" /><path d="M904,260 V388 H16 V841 H420" stroke="#d90429" stroke-width="1.2" opacity="0.14"><animate attributeName="opacity" values="0;0.10;0.10;0.55;0.10;0.10;0" keyTimes="0;0.18;0.28;0.35;0.44;0.85;1" dur="17.1s" begin="-7.8s" repeatCount="indefinite" /></path>
+<path d="M1000,260 V388 H1206 V1288 H1140" stroke="#2b0610" stroke-width="1" opacity="0.55" /><path d="M1000,260 V388 H1206 V1288 H1140" stroke="#d90429" stroke-width="1.2" opacity="0.14"><animate attributeName="opacity" values="0;0.10;0.10;0.55;0.10;0.10;0" keyTimes="0;0.40;0.52;0.58;0.66;0.92;1" dur="19.3s" begin="-3.1s" repeatCount="indefinite" /></path>
+</g>
+
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none" opacity="0.82">
+<path d="M1214,680 H1202 V640" stroke="#2c0711" stroke-width="1" />
+<path d="M1214,960 H1202 V1020" stroke="#2c0711" stroke-width="1" />
+<path d="M1214,380 H1140 L1118,402" stroke="#26060f" stroke-width="1.1" />
+<path d="M1214,380 H1140 L1118,402" stroke="#b80024" stroke-width="1.3" stroke-dasharray="28 160" opacity="0.8">
+  <animate attributeName="stroke-dashoffset" values="188;0" dur="6.8s" repeatCount="indefinite" />
+</path>
+<path d="M26,388 H320 L348,404" stroke="#26060f" stroke-width="1.1" />
+<path d="M26,388 H320 L348,404" stroke="#a8001f" stroke-width="1.3" stroke-dasharray="34 290" opacity="0.72">
+  <animate attributeName="stroke-dashoffset" values="324;0" dur="7.4s" begin="-2.1s" repeatCount="indefinite" />
+</path>
+<path d="M36,841 H380 L402,856" stroke="#26060f" stroke-width="1.1" />
+<path d="M36,841 H380 L402,856" stroke="#b80024" stroke-width="1.3" stroke-dasharray="36 330" opacity="0.72">
+  <animate attributeName="stroke-dashoffset" values="366;0" dur="8.3s" begin="-1.3s" repeatCount="indefinite" />
+</path>
+<path d="M1196,841 H830 L806,856" stroke="#26060f" stroke-width="1.1" />
+<path d="M1196,841 H830 L806,856" stroke="#b80024" stroke-width="1.3" stroke-dasharray="36 350" opacity="0.72">
+  <animate attributeName="stroke-dashoffset" values="386;0" dur="7.9s" begin="-3.4s" repeatCount="indefinite" />
+</path>
+<path d="M40,1300 H260 L282,1328" stroke="#26060f" stroke-width="1.0" />
+<path d="M40,1300 H260 L282,1328" stroke="#8b001c" stroke-width="1.2" stroke-dasharray="28 240" opacity="0.65">
+  <animate attributeName="stroke-dashoffset" values="268;0" dur="6.1s" begin="-0.7s" repeatCount="indefinite" />
+</path>
+<circle cx="26" cy="388" r="2.2" fill="#2c0711" stroke="#b80024" stroke-width="0.8" />
+<circle cx="36" cy="841" r="2.2" fill="#2c0711" stroke="#b80024" stroke-width="0.8" />
+<circle cx="1196" cy="841" r="2.2" fill="#2c0711" stroke="#b80024" stroke-width="0.8" />
+<circle cx="40" cy="1300" r="2.0" fill="#2c0711" stroke="#8b001c" stroke-width="0.8" />
+</g>

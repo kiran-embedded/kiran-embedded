@@ -1,0 +1,184 @@
+<!-- Shared SVG definitions: gradients, filters, clip paths, patterns, and styles. -->
+<defs>
+<linearGradient id="metalRim" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#ff1e42" stop-opacity="0.78" />
+<stop offset="28%" stop-color="#3c3c44" stop-opacity="0.55" />
+<stop offset="55%" stop-color="#141418" stop-opacity="0.80" />
+<stop offset="82%" stop-color="#3a0814" stop-opacity="0.70" />
+<stop offset="100%" stop-color="#ff3b5c" stop-opacity="0.65" />
+</linearGradient>
+<linearGradient id="cardRim" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#ffffff" stop-opacity="0.16" />
+<stop offset="40%" stop-color="#26262c" stop-opacity="0.55" />
+<stop offset="100%" stop-color="#ff1e42" stop-opacity="0.34" />
+</linearGradient>
+<linearGradient id="rubyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#ffb3c1" />
+<stop offset="42%" stop-color="#ff1e42" />
+<stop offset="100%" stop-color="#b80024" />
+</linearGradient>
+<linearGradient id="specular" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+<stop offset="35%" stop-color="#ffffff" stop-opacity="0.22" />
+<stop offset="50%" stop-color="#ff4d6d" stop-opacity="0.35" />
+<stop offset="65%" stop-color="#ffffff" stop-opacity="0.22" />
+<stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+</linearGradient>
+<linearGradient id="rubyLine" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#000000" stop-opacity="0" />
+<stop offset="25%" stop-color="#7a0019" stop-opacity="0.55" />
+<stop offset="50%" stop-color="#ff1e42" stop-opacity="1" />
+<stop offset="75%" stop-color="#7a0019" stop-opacity="0.55" />
+<stop offset="100%" stop-color="#000000" stop-opacity="0" />
+</linearGradient>
+<linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#ff1e42" stop-opacity="0" />
+<stop offset="45%" stop-color="#ffffff" stop-opacity="0.06" />
+<stop offset="52%" stop-color="#ff1e42" stop-opacity="0.16" />
+<stop offset="100%" stop-color="#ff1e42" stop-opacity="0" />
+</linearGradient>
+<linearGradient id="glass" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#0c0c10" />
+<stop offset="55%" stop-color="#050507" />
+<stop offset="100%" stop-color="#020203" />
+</linearGradient>
+<radialGradient id="rubyAura" cx="50%" cy="50%" r="50%">
+<stop offset="0%" stop-color="#e1062c" stop-opacity="0.42" />
+<stop offset="38%" stop-color="#700016" stop-opacity="0.16" />
+<stop offset="100%" stop-color="#000000" stop-opacity="0" />
+</radialGradient>
+<radialGradient id="topGlow" cx="14%" cy="0%" r="60%">
+<stop offset="0%" stop-color="#ff1e42" stop-opacity="0.18" />
+<stop offset="60%" stop-color="#000000" stop-opacity="0" />
+</radialGradient>
+<radialGradient id="rightGlow" cx="88%" cy="48%" r="48%">
+<stop offset="0%" stop-color="#e1062c" stop-opacity="0.22" />
+<stop offset="55%" stop-color="#40000d" stop-opacity="0.05" />
+<stop offset="100%" stop-color="#000000" stop-opacity="0" />
+</radialGradient>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur stdDeviation="2.2" result="b" />
+<feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+</filter>
+<style>
+.s { font-family: system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif; }
+.m { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+<clipPath id="hc"><rect width="1200" height="372" rx="24" /></clipPath>
+<clipPath id="mlClip"><rect x="720" y="16" width="464" height="340" /></clipPath>
+<linearGradient id="mlFadeY" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#000000" />
+<stop offset="18%" stop-color="#ffffff" />
+<stop offset="82%" stop-color="#ffffff" />
+<stop offset="100%" stop-color="#000000" />
+</linearGradient>
+<linearGradient id="mlFadeX" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#000000" />
+<stop offset="22%" stop-color="#ffffff" />
+<stop offset="92%" stop-color="#ffffff" />
+<stop offset="100%" stop-color="#000000" />
+</linearGradient>
+<linearGradient id="mlLeftFade" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#000000" stop-opacity="1" /><stop offset="100%" stop-color="#000000" stop-opacity="0" /></linearGradient>
+<clipPath id="bentoFlagClip"><rect x="440" y="14" width="154" height="208" rx="12" /></clipPath>
+<clipPath id="bentoStackClip"><rect x="980" y="8" width="208" height="148" rx="12" /></clipPath>
+<linearGradient id="tracerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#ff1e42" stop-opacity="0" />
+<stop offset="45%" stop-color="#ff1e42" stop-opacity="0.95" />
+<stop offset="55%" stop-color="#ffb3c1" stop-opacity="1" />
+<stop offset="100%" stop-color="#ff1e42" stop-opacity="0" />
+</linearGradient>
+<linearGradient id="icSub" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#1b1b22" />
+<stop offset="45%" stop-color="#0b0b0f" />
+<stop offset="100%" stop-color="#160408" />
+</linearGradient>
+<linearGradient id="icLid" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#2a2a33" />
+<stop offset="28%" stop-color="#101015" />
+<stop offset="68%" stop-color="#070709" />
+<stop offset="100%" stop-color="#1e060c" />
+</linearGradient>
+<linearGradient id="icSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#ffffff" stop-opacity="0.18" />
+<stop offset="32%" stop-color="#ffffff" stop-opacity="0.03" />
+<stop offset="52%" stop-color="#ff1e42" stop-opacity="0.08" />
+<stop offset="100%" stop-color="#000000" stop-opacity="0" />
+</linearGradient>
+<linearGradient id="pinMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#ff8fa3" />
+<stop offset="45%" stop-color="#ff1e42" />
+<stop offset="100%" stop-color="#7a0019" />
+</linearGradient>
+<linearGradient id="pinMetalH" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#7a0019" />
+<stop offset="50%" stop-color="#ff1e42" />
+<stop offset="100%" stop-color="#ff8fa3" />
+</linearGradient>
+<clipPath id="pClip1"><rect x="159.0" y="719.0" width="82.0" height="30" rx="7" /></clipPath>
+<clipPath id="pClip2"><rect x="253.0" y="719.0" width="109.0" height="30" rx="7" /></clipPath>
+<clipPath id="pClip3"><rect x="374.0" y="719.0" width="118.0" height="30" rx="7" /></clipPath>
+<clipPath id="pClip4"><rect x="504.0" y="719.0" width="154.0" height="30" rx="7" /></clipPath>
+<clipPath id="pClip5"><rect x="670.0" y="719.0" width="118.0" height="30" rx="7" /></clipPath>
+<clipPath id="pClip6"><rect x="800.0" y="719.0" width="82.0" height="30" rx="7" /></clipPath>
+<clipPath id="pClip7"><rect x="894.0" y="719.0" width="127.0" height="30" rx="7" /></clipPath>
+<clipPath id="pClip8"><rect x="1033.0" y="719.0" width="91.0" height="30" rx="7" /></clipPath>
+<clipPath id="pClip9"><rect x="159.0" y="767.0" width="145.0" height="30" rx="7" /></clipPath>
+<clipPath id="pClip10"><rect x="316.0" y="767.0" width="109.0" height="30" rx="7" /></clipPath>
+<clipPath id="pClip11"><rect x="437.0" y="767.0" width="91.0" height="30" rx="7" /></clipPath>
+<clipPath id="pClip12"><rect x="540.0" y="767.0" width="154.0" height="30" rx="7" /></clipPath>
+<clipPath id="pClip13"><rect x="706.0" y="767.0" width="154.0" height="30" rx="7" /></clipPath>
+<clipPath id="pClip14"><rect x="872.0" y="767.0" width="127.0" height="30" rx="7" /></clipPath>
+<clipPath id="pClip15"><rect x="1011.0" y="767.0" width="154.0" height="30" rx="7" /></clipPath>
+<clipPath id="bcFlag"><rect x="1" y="405" width="604" height="234" rx="20" /></clipPath>
+<clipPath id="bcNap"><rect x="627" y="405" width="572" height="108" rx="20" /></clipPath>
+<clipPath id="bcMotion"><rect x="627" y="531" width="572" height="108" rx="20" /></clipPath>
+<clipPath id="fp1"><rect x="35" y="583" width="100" height="30" rx="8" /></clipPath>
+<clipPath id="fp2"><rect x="147" y="583" width="136" height="30" rx="8" /></clipPath>
+<clipPath id="fp3"><rect x="295" y="583" width="145" height="30" rx="8" /></clipPath>
+<clipPath id="fp4"><rect x="452" y="583" width="100" height="30" rx="8" /></clipPath>
+<clipPath id="wk1"><rect x="1" y="901" width="586" height="94" rx="16" /></clipPath>
+<clipPath id="wk2"><rect x="613" y="901" width="586" height="94" rx="16" /></clipPath>
+<clipPath id="wk3"><rect x="1" y="1013" width="586" height="94" rx="16" /></clipPath>
+<clipPath id="wk4"><rect x="613" y="1013" width="586" height="94" rx="16" /></clipPath>
+<clipPath id="wk5"><rect x="1" y="1125" width="586" height="94" rx="16" /></clipPath>
+<clipPath id="wk6"><rect x="613" y="1125" width="586" height="94" rx="16" /></clipPath>
+<clipPath id="mdkClip0"><rect x="1" y="1329" width="280" height="56" rx="11" /></clipPath><clipPath id="mdkClip1"><rect x="307" y="1329" width="280" height="56" rx="11" /></clipPath><clipPath id="mdkClip2"><rect x="613" y="1329" width="280" height="56" rx="11" /></clipPath><clipPath id="mdkClip3"><rect x="919" y="1329" width="280" height="56" rx="11" /></clipPath>
+<pattern id="mlTextPat" width="44" height="22" patternUnits="userSpaceOnUse">
+<rect width="44" height="22" fill="#2b030c" />
+<text x="2" y="9" class="m" font-size="8" font-weight="700" fill="#ff5c77" letter-spacing="0.6">01 A5 D6</text>
+<text x="0" y="19" class="m" font-size="8" font-weight="700" fill="#ffb3c1" letter-spacing="0.6">FF 8B C0</text>
+</pattern>
+<pattern id="mlBinPat" width="38" height="20" patternUnits="userSpaceOnUse">
+<rect width="38" height="20" fill="#180207" />
+<text x="1" y="8" class="m" font-size="7.5" font-weight="700" fill="#ff1e42" letter-spacing="0.8">01101</text>
+<text x="3" y="17" class="m" font-size="7.5" font-weight="700" fill="#ff99ac" letter-spacing="0.8">10010</text>
+</pattern>
+<radialGradient id="hitGlow" cx="50%" cy="50%" r="50%">
+<stop offset="0%" stop-color="#ffd6de" stop-opacity="0.95" />
+<stop offset="28%" stop-color="#ff1e42" stop-opacity="0.65" />
+<stop offset="62%" stop-color="#b80024" stop-opacity="0.22" />
+<stop offset="100%" stop-color="#ff1e42" stop-opacity="0" />
+</radialGradient>
+<linearGradient id="kiranWave" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#f8f8fa" />
+<stop offset="38%" stop-color="#f8f8fa" />
+<stop offset="50%" stop-color="#ff5c77" />
+<stop offset="62%" stop-color="#f8f8fa" />
+<stop offset="100%" stop-color="#f8f8fa" />
+<animate attributeName="x1" values="-100%;100%" dur="4.6s" repeatCount="indefinite" />
+<animate attributeName="x2" values="0%;200%" dur="4.6s" repeatCount="indefinite" />
+</linearGradient>
+<linearGradient id="kiranFromK" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#ff1e42" />
+<stop offset="22%" stop-color="#ffb3c1" />
+<stop offset="45%" stop-color="#f8f8fa" stop-opacity="0" />
+<stop offset="100%" stop-color="#f8f8fa" stop-opacity="0" />
+<animate attributeName="x1" values="-40%;100%" dur="11.7s" repeatCount="indefinite" />
+<animate attributeName="x2" values="20%;160%" dur="11.7s" repeatCount="indefinite" />
+</linearGradient>
+<radialGradient id="kiranFromR" cx="46%" cy="50%" r="55%">
+<stop offset="0%" stop-color="#ffb3c1" />
+<stop offset="35%" stop-color="#ff1e42" />
+<stop offset="100%" stop-color="#ff1e42" stop-opacity="0" />
+</radialGradient>
+</defs>
