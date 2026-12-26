@@ -20,19 +20,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate and validate assets/contributions.svg
+      - name: Regenerate contribution layer and rebuild assets/profile.svg
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 -m src.contributions
 
       - name: Commit updated SVG if changed
         run: |
-          if git diff --quiet assets/contributions.svg; then
+          if git diff --quiet src/svg/contributions.svg assets/profile.svg; then
             echo "No contribution changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/contributions.svg
-          git commit -m "chore: refresh animated contribution graph"
+          git add src/svg/contributions.svg assets/profile.svg
+          git commit -m "chore: refresh neural contribution telemetry"
           git push

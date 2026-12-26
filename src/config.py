@@ -6,13 +6,14 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SVG_SRC_DIR = ROOT_DIR / "src" / "svg"
 OUTPUT_SVG = ROOT_DIR / "assets" / "profile.svg"
-CONTRIB_OUTPUT_SVG = ROOT_DIR / "assets" / "contributions.svg"
+CONTRIB_PARTIAL_SVG = SVG_SRC_DIR / "contributions.svg"
 GITHUB_USERNAME = "kiran-embedded"
 
 # Master SVG canvas dimensions (includes 28px right gutter for RX return bus)
 CANVAS_WIDTH = 1228
-CANVAS_HEIGHT = 1412
-CONTRIB_CANVAS_HEIGHT = 288
+CANVAS_HEIGHT = 1708
+CONTRIB_OFFSET_Y = 1412
+CONTRIB_CANVAS_HEIGHT = 296
 BACKGROUND_COLOR = "#000000"
 
 # Obsidian + ruby-crimson contribution ramp indexed by GitHub contributionLevel
@@ -33,4 +34,5 @@ LAYER_FILES = [
     "repos.svg",
     "footer_dock.svg",
     "signals.svg",
+    "contributions.svg",
 ]
