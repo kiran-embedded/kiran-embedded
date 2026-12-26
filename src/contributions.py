@@ -34,6 +34,13 @@ SCAN_CYCLE = 6.2  # seconds per neural scan sweep across the 53-week matrix
 SCAN_START = 0.08  # fraction of cycle when line hits week 0
 SCAN_SPAN = 0.80  # fraction of cycle spent sweeping across all weeks
 
+# Dedicated 4-pin PCB bus inside the empty header bay (x=340..676) so traces never cross text.
+DOCK_PORTS = (141, 447, 753, 1059)
+BAY_PORTS = (524, 544, 564, 584)
+BUS_RAILS_Y = (73, 76, 79, 82)  # strictly above month labels (baseline y=96)
+RX_COLLECT_X = (1166, 1171, 1176, 1181)  # wide-open right margin (grid ends at x=1148)
+RX_EXIT_Y = 175  # centered vertically along the grid right edge
+
 GRAPHQL_QUERY = """
 query($login: String!) {
   user(login: $login) {
@@ -172,12 +179,12 @@ def _build_neural_synapses(active_points: list[tuple[float, float, str]]) -> str
         x1, y1, _ = active_points[i]
         x2, y2, _ = active_points[i + 3]
         mx = (x1 + x2) / 2.0
-        my = min(y1, y2) - 10.0
+        my = min(y1, y2) - 8.0
         arc_d = f"M{x1:.1f},{y1:.1f} Q{mx:.1f},{my:.1f} {x2:.1f},{y2:.1f}"
         shortcut_paths.append(
-            f'<path d="{arc_d}" stroke="#4a0817" stroke-width="0.9" fill="none" opacity="0.55"/>'
-            f'<path d="{arc_d}" stroke="#ff3b5c" stroke-width="1.2" fill="none" '
-            f'stroke-dasharray="14 260" opacity="0.85">'
+            f'<path d="{arc_d}" stroke="#4a0817" stroke-width="0.85" fill="none" opacity="0.48"/>'
+            f'<path d="{arc_d}" stroke="#ff3b5c" stroke-width="1.15" fill="none" '
+            f'stroke-dasharray="14 260" opacity="0.78">'
             f'<animate attributeName="stroke-dashoffset" values="274;0" '
             f'dur="{3.4 + (i % 5) * 0.55:.2f}s" begin="-{(i * 0.43) % 3.2:.2f}s" repeatCount="indefinite"/>'
             f'</path>'
@@ -185,17 +192,94 @@ def _build_neural_synapses(active_points: list[tuple[float, float, str]]) -> str
 
     return (
         f'<g fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">'
-        f'<path d="{spine_d}" stroke="#590a1d" stroke-width="1.15" opacity="0.52"/>'
-        f'<path d="{spine_d}" stroke="#ff1e42" stroke-width="1.8" stroke-dasharray="48 920" '
-        f'filter="url(#cDotGlow)" opacity="0.95">'
+        f'<path d="{spine_d}" stroke="#590a1d" stroke-width="1.1" opacity="0.46"/>'
+        f'<path d="{spine_d}" stroke="#ff1e42" stroke-width="1.7" stroke-dasharray="48 920" '
+        f'filter="url(#cDotGlow)" opacity="0.9">'
         f'<animate attributeName="stroke-dashoffset" values="968;0" dur="{SCAN_CYCLE:.1f}s" repeatCount="indefinite"/>'
         f'</path>'
-        f'<path d="{spine_d}" stroke="#ffd1da" stroke-width="1.1" stroke-dasharray="16 952" opacity="0.95">'
+        f'<path d="{spine_d}" stroke="#ffd1da" stroke-width="1.0" stroke-dasharray="16 952" opacity="0.9">'
         f'<animate attributeName="stroke-dashoffset" values="968;0" dur="{SCAN_CYCLE:.1f}s" repeatCount="indefinite"/>'
         f'</path>'
         f'{"".join(shortcut_paths)}'
         f'</g>'
     )
+
+
+def _build_pcb_bus_and_balls(active_points: list[tuple[float, float, str]]) -> tuple[str, str]:
+    """Build zero-overlap chamfered PCB traces from dock pills -> empty bay -> dots -> RX return."""
+    if active_points:
+        step_pick = max(1, len(active_points) // 4)
+        ball_targets = [
+            active_points[min(len(active_points) - 1, idx * step_pick + step_pick // 2)][:2]
+            for idx in range(4)
+        ]
+    else:
+        ball_targets = [(GRID_X + 200, GRID_Y + 60), (GRID_X + 460, GRID_Y + 40), (GRID_X + 740, GRID_Y + 80), (GRID_X + 980, GRID_Y + 50)]
+
+    # Upper PCB bridge routing from the 4 dock pills into the open center bay (no text overlap).
+    bridge_y = (-18, -10, -10, -18)
+    trace_parts: list[str] = []
+    ball_parts: list[str] = []
+    roundtrip_dur = 5.2
+
+    for idx, (dock_x, bay_x, rail_y, col_x, by_y, (tx, ty)) in enumerate(
+        zip(DOCK_PORTS, BAY_PORTS, BUS_RAILS_Y, RX_COLLECT_X, bridge_y, ball_targets)
+    ):
+        begin_s = -idx * 1.3
+        # Clean orthogonal + 45°-chamfered routing in strictly empty gutters/rails.
+        dx = 1 if bay_x >= dock_x else -1
+        path_id = f"cPcbPath{idx}"
+        path_d = (
+            f"M{dock_x},-26 "
+            f"V{by_y} "
+            f"L{dock_x + dx * 6},{by_y + 6} "
+            f"H{bay_x - dx * 6} "
+            f"L{bay_x},{by_y + 12} "
+            f"V{rail_y} "
+            f"H{tx:.1f} "
+            f"V{ty:.1f} "
+            f"H{col_x} "
+            f"V{RX_EXIT_Y} "
+            f"H1214 "
+            f"V-124"
+        )
+
+        # Static dark copper base trace + subtle energized ruby glow line
+        trace_parts.append(
+            f'<path d="{path_d}" fill="none" stroke="#2c0711" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path id="{path_id}" d="{path_d}" fill="none" stroke="#ff1e42" stroke-opacity="0.24" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>'
+            # Top bay via pad (cleanly centered between title & pills)
+            f'<circle cx="{bay_x}" cy="{CARD_Y}" r="2.7" fill="#18040a" stroke="#ff4769" stroke-width="1.0"/>'
+            # Dock origin via pad
+            f'<circle cx="{dock_x}" cy="-26" r="2.0" fill="#ff4769" opacity="0.85"/>'
+        )
+
+        # Animated round-trip neural ball packet traveling the exact PCB copper trace
+        ball_parts.append(
+            f'<circle r="6.2" fill="#ff1e42" opacity="0.32" filter="url(#cDotGlow)">'
+            f'<animateMotion dur="{roundtrip_dur:.1f}s" begin="{begin_s:.2f}s" repeatCount="indefinite">'
+            f'<mpath href="#{path_id}"/></animateMotion></circle>'
+            f'<circle r="2.9" fill="#ffd1da" stroke="#ff1e42" stroke-width="1.05">'
+            f'<animateMotion dur="{roundtrip_dur:.1f}s" begin="{begin_s:.2f}s" repeatCount="indefinite">'
+            f'<mpath href="#{path_id}"/></animateMotion></circle>'
+            # Shockwave ring at the top bay entry via
+            f'<circle cx="{bay_x}" cy="{CARD_Y}" r="3" fill="none" stroke="#ff5c77" stroke-width="1.2" opacity="0">'
+            f'<animate attributeName="r" values="2;12;14;2" keyTimes="0;0.14;0.20;1" dur="{roundtrip_dur:.1f}s" begin="{begin_s:.2f}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0;0.85;0;0" keyTimes="0;0.12;0.20;1" dur="{roundtrip_dur:.1f}s" begin="{begin_s:.2f}s" repeatCount="indefinite"/>'
+            f'</circle>'
+            # Shockwave ring right on the hit active contribution dot
+            f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="4" fill="none" stroke="#ffd1da" stroke-width="1.4" opacity="0">'
+            f'<animate attributeName="r" values="4;4;15;18;4" keyTimes="0;0.40;0.48;0.55;1" dur="{roundtrip_dur:.1f}s" begin="{begin_s:.2f}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0;0;0.92;0;0" keyTimes="0;0.40;0.45;0.55;1" dur="{roundtrip_dur:.1f}s" begin="{begin_s:.2f}s" repeatCount="indefinite"/>'
+            f'</circle>'
+        )
+
+    # Single shared RX exit pad cleanly mounted on the card right border
+    trace_parts.append(
+        f'<rect x="1197" y="{RX_EXIT_Y - 6}" width="6" height="12" rx="1.5" fill="#18040a" stroke="#ff4769" stroke-width="1.0"/>'
+    )
+
+    return "".join(trace_parts), "".join(ball_parts)
 
 
 def render_contributions_partial(calendar: dict, username: str = GITHUB_USERNAME) -> str:
@@ -296,26 +380,27 @@ def render_contributions_partial(calendar: dict, username: str = GITHUB_USERNAME
 
             if level in ("SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"):
                 hit_rings.append(
-                    f'<circle cx="{center_x:.1f}" cy="{center_y:.1f}" r="6" fill="none" '
-                    f'stroke="#ff5c77" stroke-width="1.2" opacity="0" pointer-events="none">'
-                    f'<animate attributeName="r" values="5;5;15;18;5" '
+                    f'<circle cx="{center_x:.1f}" cy="{center_y:.1f}" r="5" fill="none" '
+                    f'stroke="#ff5c77" stroke-width="1.15" opacity="0" pointer-events="none">'
+                    f'<animate attributeName="r" values="5;5;13;15;5" '
                     f'keyTimes="0;{t_pre:.3f};{t_peak + 0.03:.3f};{t_post:.3f};1" '
                     f'dur="{SCAN_CYCLE:.1f}s" repeatCount="indefinite"/>'
-                    f'<animate attributeName="opacity" values="0;0;0.85;0;0" '
+                    f'<animate attributeName="opacity" values="0;0;0.82;0;0" '
                     f'keyTimes="0;{t_pre:.3f};{t_peak:.3f};{t_post:.3f};1" '
                     f'dur="{SCAN_CYCLE:.1f}s" repeatCount="indefinite"/>'
                     f'</circle>'
                 )
 
     synapses_svg = _build_neural_synapses(active_points)
+    pcb_traces_svg, pcb_balls_svg = _build_pcb_bus_and_balls(active_points)
 
     beacon_svg = ""
     if last_active is not None:
         bx, by, bcolor = last_active
         beacon_svg = (
-            f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="7" fill="none" stroke="{bcolor}" stroke-width="1.4" opacity="0">'
-            f'<animate attributeName="r" values="6;16;19" keyTimes="0;0.75;1" dur="2.2s" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="0.9;0.2;0" keyTimes="0;0.75;1" dur="2.2s" repeatCount="indefinite"/>'
+            f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="6" fill="none" stroke="{bcolor}" stroke-width="1.3" opacity="0">'
+            f'<animate attributeName="r" values="6;14;16" keyTimes="0;0.75;1" dur="2.2s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0.88;0.2;0" keyTimes="0;0.75;1" dur="2.2s" repeatCount="indefinite"/>'
             f'</circle>'
         )
 
@@ -349,68 +434,7 @@ def render_contributions_partial(calendar: dict, username: str = GITHUB_USERNAME
     scan_kt = f"0;{SCAN_START:.3f};{SCAN_START + SCAN_SPAN:.3f};1"
     scan_vals = f"-60 0;0 0;{scan_travel:.1f} 0;{scan_travel + 60:.1f} 0"
 
-    # Inter-section PCB feed lines bridging footer_dock pills (y=1386) into this card.
-    feeds = []
-    for idx, px in enumerate((141, 447, 753, 1059)):
-        feeds.append(
-            f'<line x1="{px}" y1="-26" x2="{px}" y2="{CARD_Y}" stroke="#2f0713" stroke-width="1.5"/>'
-            f'<line x1="{px}" y1="-26" x2="{px}" y2="{CARD_Y}" stroke="#ff1e42" stroke-width="1.8" '
-            f'stroke-dasharray="12 26" opacity="0.92">'
-            f'<animate attributeName="stroke-dashoffset" values="38;0" dur="2.1s" '
-            f'begin="-{idx * 0.45:.2f}s" repeatCount="indefinite"/>'
-            f'</line>'
-            f'<circle cx="{px}" cy="{CARD_Y}" r="2.6" fill="#18040a" stroke="#ff4769" stroke-width="1.1"/>'
-        )
-
-    # Round-trip neural ball packets: fire down from the 4 chip/dock ports, hit the graph
-    # nodes inside the matrix, then race out the right side and return UP the RX gutter bus.
-    rx_balls: list[str] = []
-    ball_targets = []
-    if active_points:
-        # Pick up to 4 well-spread active contribution dots as hit targets.
-        step_pick = max(1, len(active_points) // 4)
-        for idx in range(4):
-            pt = active_points[min(len(active_points) - 1, idx * step_pick + step_pick // 2)]
-            ball_targets.append((pt[0], pt[1]))
-    else:
-        ball_targets = [(GRID_X + 200, GRID_Y + 60), (GRID_X + 460, GRID_Y + 40), (GRID_X + 740, GRID_Y + 80), (GRID_X + 980, GRID_Y + 50)]
-
-    port_xs = (141, 447, 753, 1059)
-    roundtrip_dur = 5.2
-    for idx, (px, (tx, ty)) in enumerate(zip(port_xs, ball_targets)):
-        begin_s = -idx * 1.3
-        # Exact path: dock port (y=-26) -> top port (y=8) -> drop to neural spine (y=78)
-        # -> glide horizontally to target col -> drop & HIT target dot (tx, ty)
-        # -> exit right side to RX return bus (x=1214) -> return UP to chip bus (y=-124).
-        path_id = f"cBallPath{idx}"
-        path_d = (
-            f"M{px},-26 L{px},{CARD_Y} L{px},78 L{tx:.1f},78 "
-            f"L{tx:.1f},{ty:.1f} L1182,{ty:.1f} L1214,{ty:.1f} L1214,-124"
-        )
-        # Subtle glowing trace for the ball's route
-        rx_balls.append(
-            f'<path id="{path_id}" d="{path_d}" fill="none" stroke="#ff1e42" stroke-opacity="0.14" stroke-width="1.0"/>'
-            # Outer soft ruby aura ball
-            f'<circle r="6.8" fill="#ff1e42" opacity="0.34" filter="url(#cDotGlow)">'
-            f'<animateMotion dur="{roundtrip_dur:.1f}s" begin="{begin_s:.2f}s" repeatCount="indefinite" rotate="auto">'
-            f'<mpath href="#{path_id}"/></animateMotion></circle>'
-            # Crisp inner glowing neural ball core
-            f'<circle r="3.2" fill="#ffd1da" stroke="#ff1e42" stroke-width="1.1">'
-            f'<animateMotion dur="{roundtrip_dur:.1f}s" begin="{begin_s:.2f}s" repeatCount="indefinite" rotate="auto">'
-            f'<mpath href="#{path_id}"/></animateMotion></circle>'
-            # Expanding hit shockwave ring on the top dock entry port when ball enters
-            f'<circle cx="{px}" cy="{CARD_Y}" r="3" fill="none" stroke="#ff5c77" stroke-width="1.3" opacity="0">'
-            f'<animate attributeName="r" values="2;13;15;2" keyTimes="0;0.08;0.14;1" dur="{roundtrip_dur:.1f}s" begin="{begin_s:.2f}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="0;0.9;0;0" keyTimes="0;0.06;0.14;1" dur="{roundtrip_dur:.1f}s" begin="{begin_s:.2f}s" repeatCount="indefinite"/>'
-            f'</circle>'
-            # Expanding hit shockwave ring directly on the target active contribution dot
-            f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="4" fill="none" stroke="#ffd1da" stroke-width="1.5" opacity="0">'
-            f'<animate attributeName="r" values="4;4;18;22;4" keyTimes="0;0.34;0.42;0.50;1" dur="{roundtrip_dur:.1f}s" begin="{begin_s:.2f}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="0;0;0.95;0;0" keyTimes="0;0.34;0.40;0.50;1" dur="{roundtrip_dur:.1f}s" begin="{begin_s:.2f}s" repeatCount="indefinite"/>'
-            f'</circle>'
-        )
-
-    return f"""<!-- Auto-generated contribution telemetry matrix with neural line-hit animations. -->
+    return f"""<!-- Auto-generated contribution telemetry matrix with zero-overlap PCB trace routing. -->
 <defs>
   <linearGradient id="cCardBg" x1="0%" y1="0%" x2="0%" y2="100%">
     <stop offset="0%" stop-color="#0c0c11"/>
@@ -432,40 +456,32 @@ def render_contributions_partial(calendar: dict, username: str = GITHUB_USERNAME
   </linearGradient>
   <linearGradient id="cScanTrail" x1="0%" y1="0%" x2="100%" y2="0%">
     <stop offset="0%" stop-color="#ff1e42" stop-opacity="0"/>
-    <stop offset="70%" stop-color="#ff1e42" stop-opacity="0.18"/>
-    <stop offset="96%" stop-color="#ff4769" stop-opacity="0.46"/>
-    <stop offset="100%" stop-color="#ffd1da" stop-opacity="0.88"/>
+    <stop offset="70%" stop-color="#ff1e42" stop-opacity="0.16"/>
+    <stop offset="96%" stop-color="#ff4769" stop-opacity="0.44"/>
+    <stop offset="100%" stop-color="#ffd1da" stop-opacity="0.86"/>
   </linearGradient>
   <radialGradient id="cCornerGlow" cx="12%" cy="0%" r="55%">
     <stop offset="0%" stop-color="#ff1e42" stop-opacity="0.18"/>
     <stop offset="65%" stop-color="#000000" stop-opacity="0"/>
   </radialGradient>
   <filter id="cDotGlow" x="-60%" y="-60%" width="220%" height="220%">
-    <feGaussianBlur stdDeviation="1.8" result="b"/>
+    <feGaussianBlur stdDeviation="1.6" result="b"/>
     <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
   <clipPath id="cCardClip"><rect x="0" y="{CARD_Y}" width="{CARD_WIDTH}" height="{CARD_H}" rx="18"/></clipPath>
-  <clipPath id="cGridClip"><rect x="{GRID_X - 8}" y="{GRID_Y - 8}" width="{grid_w + 16}" height="{grid_h + 16}" rx="6"/></clipPath>
+  <clipPath id="cGridClip"><rect x="{GRID_X - 4}" y="{GRID_Y - 4}" width="{grid_w + 8}" height="{grid_h + 8}" rx="4"/></clipPath>
 </defs>
 
 <g transform="translate(0,{CONTRIB_OFFSET_Y})">
-  <!-- PCB bridge lines down from footer_dock pills -->
-  <g fill="none" stroke-linecap="round" pointer-events="none">
-    {"".join(feeds)}
-  </g>
-
-  <!-- Right-gutter PCB return trace continuation -->
+  <!-- Right-gutter PCB return bus continuation -->
   <g fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none" opacity="0.9">
-    <path d="M1214,-124 V264 L1200,278" stroke="#26060f" stroke-width="1.2"/>
-    <path d="M1214,-124 V264 L1200,278" stroke="#ff1e42" stroke-width="1.5" stroke-dasharray="38 220" opacity="0.92">
+    <path d="M1214,-124 V{RX_EXIT_Y}" stroke="#26060f" stroke-width="1.3"/>
+    <path d="M1214,-124 V{RX_EXIT_Y}" stroke="#ff1e42" stroke-width="1.5" stroke-dasharray="38 220" opacity="0.9">
       <animate attributeName="stroke-dashoffset" values="258;0" dur="3.6s" repeatCount="indefinite"/>
     </path>
-    <circle cx="1214" cy="148" r="2.4" fill="#2c0711" stroke="#ff4769" stroke-width="1.0">
-      <animate attributeName="opacity" values="0.45;1;0.45" keyTimes="0;0.5;1" dur="2.4s" repeatCount="indefinite"/>
-    </circle>
   </g>
 
-  <!-- Main Obsidian Glass Panel -->
+  <!-- Main Obsidian Glass Panel (rendered underneath PCB bus overlay for crisp layers) -->
   <g clip-path="url(#cCardClip)">
     <rect x="0" y="{CARD_Y}" width="{CARD_WIDTH}" height="{CARD_H}" rx="18" fill="url(#cCardBg)"/>
     <rect x="0" y="{CARD_Y}" width="{CARD_WIDTH}" height="{CARD_H}" rx="18" fill="url(#cCornerGlow)"/>
@@ -476,7 +492,7 @@ def render_contributions_partial(calendar: dict, username: str = GITHUB_USERNAME
       <animateTransform attributeName="transform" type="translate" values="0 0;1520 0" keyTimes="0;1" dur="4.4s" repeatCount="indefinite"/>
     </rect>
 
-    <!-- Header -->
+    <!-- Header (strictly x=46..330) -->
     <g>
       <circle cx="52" cy="38" r="3.6" fill="#ff1e42">
         <animate attributeName="opacity" values="0.45;1;0.45" keyTimes="0;0.5;1" dur="1.8s" repeatCount="indefinite"/>
@@ -490,36 +506,30 @@ def render_contributions_partial(calendar: dict, username: str = GITHUB_USERNAME
       <text x="228" y="60" class="m" font-size="11" fill="#7a7a8f">· @{escape(username)}</text>
     </g>
 
-    <!-- Metric Pills -->
+    <!-- Metric Pills (strictly x=676..1154) -->
     {"".join(pills)}
 
-    <!-- Neural loading divider rail -->
-    <line x1="46" y1="78" x2="1154" y2="78" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>
-    <line x1="46" y1="78" x2="1154" y2="78" stroke="#ff1e42" stroke-width="1.4" stroke-dasharray="110 1000" opacity="0.9">
-      <animate attributeName="stroke-dashoffset" values="1110;0" dur="{SCAN_CYCLE:.1f}s" repeatCount="indefinite"/>
-    </line>
-
-    <!-- Axes -->
+    <!-- Axes (strictly below y=82 PCB bus rails) -->
     {"".join(month_labels)}
     {"".join(day_labels)}
 
-    <!-- Neural synapse network layer underneath dots -->
+    <!-- Neural synapse network clipped cleanly to matrix -->
     <g clip-path="url(#cGridClip)">
       {synapses_svg}
     </g>
 
     <!-- 53-week Contribution Matrix with synchronized neural hit flash -->
-    <g>
+    <g clip-path="url(#cGridClip)">
       {"".join(cells)}
       {"".join(hit_rings)}
       {beacon_svg}
     </g>
 
-    <!-- Live sweeping neural scan line -->
+    <!-- Live sweeping neural scan line clipped strictly to matrix -->
     <g clip-path="url(#cGridClip)" pointer-events="none">
       <g>
-        <rect x="{scan_start_x - 86}" y="{GRID_Y - 6}" width="86" height="{grid_h + 12}" fill="url(#cScanTrail)"/>
-        <line x1="{scan_start_x}" y1="{GRID_Y - 6}" x2="{scan_start_x}" y2="{GRID_Y + grid_h + 6}" stroke="#ffd1da" stroke-width="1.6" filter="url(#cDotGlow)"/>
+        <rect x="{scan_start_x - 86}" y="{GRID_Y - 4}" width="86" height="{grid_h + 8}" fill="url(#cScanTrail)"/>
+        <line x1="{scan_start_x}" y1="{GRID_Y - 4}" x2="{scan_start_x}" y2="{GRID_Y + grid_h + 4}" stroke="#ffd1da" stroke-width="1.5" filter="url(#cDotGlow)"/>
         <animateTransform attributeName="transform" type="translate" values="{scan_vals}" keyTimes="{scan_kt}" dur="{SCAN_CYCLE:.1f}s" repeatCount="indefinite"/>
       </g>
     </g>
@@ -538,9 +548,10 @@ def render_contributions_partial(calendar: dict, username: str = GITHUB_USERNAME
     <path d="M{CARD_WIDTH - 30},{CARD_Y + CARD_H - 14} H{CARD_WIDTH - 18} V{CARD_Y + CARD_H - 26}"/>
   </g>
 
-  <!-- Round-trip chip neural balls hitting the graph and returning via RX bus -->
+  <!-- Zero-overlap chamfered PCB bus traces & round-trip neural ball packets -->
   <g pointer-events="none">
-    {"".join(rx_balls)}
+    {pcb_traces_svg}
+    {pcb_balls_svg}
   </g>
 </g>
 """
