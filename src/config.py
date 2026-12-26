@@ -18,11 +18,11 @@ BACKGROUND_COLOR = "#000000"
 # Obsidian + ruby-crimson contribution ramp indexed by GitHub contributionLevel
 CONTRIB_LEVELS = ("NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE")
 CONTRIB_COLORS = {
-    "NONE": ("#101015", "#1c1c24"),
-    "FIRST_QUARTILE": ("#4d0818", "#7d102a"),
-    "SECOND_QUARTILE": ("#960022", "#c4002e"),
-    "THIRD_QUARTILE": ("#e1062c", "#ff2f54"),
-    "FOURTH_QUARTILE": ("#ff3b5c", "#ffb3c1"),
+    "NONE": ("#13131a", "#252532"),
+    "FIRST_QUARTILE": ("#5c0a1e", "#941434"),
+    "SECOND_QUARTILE": ("#a60026", "#e00034"),
+    "THIRD_QUARTILE": ("#e1062c", "#ff4769"),
+    "FOURTH_QUARTILE": ("#ff4769", "#ffd1da"),
 }
 
 # Ordered SVG partial files composed into assets/profile.svg
