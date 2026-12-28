@@ -89,10 +89,10 @@
 <text x="198" y="38" class="s" font-size="22" font-weight="700" fill="#ffffff">Nap v0.7.1</text>
 <line x1="358" y1="4" x2="358" y2="40" stroke="#2c2c34" stroke-width="1" />
 <text x="380" y="14" class="m" font-size="10" fill="#ff5c77" letter-spacing="1.6">REPOS</text>
-<text x="380" y="38" class="s" font-size="22" font-weight="700" fill="#ffffff">33</text>
+<text x="380" y="38" class="s" font-size="22" font-weight="700" fill="#ffffff">34</text>
 <line x1="460" y1="4" x2="460" y2="40" stroke="#2c2c34" stroke-width="1" />
 <text x="482" y="14" class="m" font-size="10" fill="#ff5c77" letter-spacing="1.6">STARS</text>
-<text x="482" y="38" class="s" font-size="22" font-weight="700" fill="#ffffff">29+</text>
+<text x="482" y="38" class="s" font-size="22" font-weight="700" fill="#ffffff">15</text>
 </g>
 </g>
 <g transform="translate(952, 186)">

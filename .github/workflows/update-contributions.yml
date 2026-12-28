@@ -20,6 +20,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Update live hero stats (KERNEL, REPOS, STARS)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 -m src.stats
+
       - name: Regenerate contribution layer and rebuild assets/profile.svg
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -27,12 +32,12 @@ jobs:
 
       - name: Commit updated SVG if changed
         run: |
-          if git diff --quiet src/svg/contributions.svg assets/profile.svg; then
-            echo "No contribution changes."
+          if git diff --quiet src/svg/hero.svg src/svg/contributions.svg assets/profile.svg; then
+            echo "No profile SVG changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/svg/contributions.svg assets/profile.svg
+          git add src/svg/hero.svg src/svg/contributions.svg assets/profile.svg
           git commit -m "chore: refresh neural contribution telemetry"
           git push
